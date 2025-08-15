@@ -1,0 +1,25 @@
+import express from 'express';
+import { login, logout, onboard, signup } from '../controllers/auth.controller.js';
+import { protectedRoute } from '../middleware/auth.middleware.js';
+
+const router = express.Router();
+
+router.post('/signup', signup);
+router.post('/login', login);
+router.post('/logout', logout);
+
+router.post('/onboarding', protectedRoute, onboard);
+
+router.get('/me', protectedRoute, async (req, res) => {
+    try {
+        return res.status(200).json({
+            success: true,
+            user: req.user,
+        });
+    } catch (error) {
+        console.log("Error fetching user data:", error);
+        return res.status(500).json({ message: "Internal server error" });
+    }
+})
+
+export default router;
